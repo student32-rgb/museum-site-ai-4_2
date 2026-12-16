@@ -68,6 +68,9 @@ body { margin: 0; background: var(--surface); }
 /* Exhibit cards */
 .mus-exhibit { display: flex; flex-direction: column; flex: 1; }
 .mus-exhibit .scm-window__body { gap: var(--space-2); }
+/* Photos fill the 4:3 frame instead of stretching it: every card gets the same photo height */
+.mus-exhibit .scm-exhibit__photo { overflow: hidden; }
+.mus-exhibit .scm-exhibit__photo > img.scm-photo { position: absolute; inset: 0; }
 .mus-tag-phone { display: none; }
 @media (max-width: 767px) {
   .scm-grid:not(.scm-grid--compact) .scm-exhibit__photo .mus-ico--xl { width: var(--space-7); height: var(--space-7); }
