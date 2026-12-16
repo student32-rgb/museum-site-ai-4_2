@@ -74,6 +74,8 @@ body { margin: 0; background: var(--surface); }
 .mus-tag-phone { display: none; }
 @media (max-width: 767px) {
   .scm-grid:not(.scm-grid--compact) .scm-exhibit__photo .mus-ico--xl { width: var(--space-7); height: var(--space-7); }
+  /* Real photos: keep the 4:3 frame on phones instead of the 112px strip, so the whole object is visible */
+  .scm-grid:not(.scm-grid--compact) .mus-exhibit .scm-exhibit__photo:has(> img.scm-photo) { aspect-ratio: 4 / 3; height: auto; }
 }
 .mus-more { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin-top: var(--space-6); }
 .mus-exhibit-extra[hidden] { display: none; }
