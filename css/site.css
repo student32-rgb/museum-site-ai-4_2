@@ -113,3 +113,45 @@ main:focus { outline: none; }
 /* Footer */
 .mus-footer-lang { margin-left: auto; }
 @media (max-width: 767px) { .mus-footer-lang { margin-left: 0; } }
+
+/* ---------- Години роботи (смуга під першим екраном) ---------- */
+/* Анімація одноразова, ~2,4 с, лише CSS: рядки тексту проявляються по черзі, піксельні квадрати
+   плавно переходять у свій кінцевий колір. Без повторів і без миготіння (непрозорість лише зростає),
+   нічого не рухається довше 5 с («Правила макета» → «Анімація й зменшення руху»).
+   Кінцевий вигляд — звичайні стилі; анімація лише «приходить» до них (fill-mode backwards),
+   тож коли її вимкнено, текст і квадрати одразу на місці. */
+.scm-section.mus-hours { padding-top: var(--space-7); padding-bottom: var(--space-7); border-bottom: var(--border-control) solid var(--brand-primary); }
+.mus-hours__inner { display: flex; align-items: center; gap: var(--space-6); }
+.mus-hours__pixels { display: grid; grid-template-columns: repeat(3, var(--space-4)); grid-auto-rows: var(--space-4); gap: var(--space-1); flex: none; }
+.mus-hours__pixels span { display: block; background: var(--brand-primary); animation: mus-hours-pixel 1.2s ease-in-out backwards; }
+.mus-hours__pixels span:nth-child(even) { background: var(--line-soft); }
+/* Затримки — по діагоналі зліва згори вправо вниз: (рядок + колонка) × 0,15 с */
+.mus-hours__pixels span:nth-child(1) { animation-delay: 0s; }
+.mus-hours__pixels span:nth-child(2), .mus-hours__pixels span:nth-child(4) { animation-delay: .15s; }
+.mus-hours__pixels span:nth-child(3), .mus-hours__pixels span:nth-child(5), .mus-hours__pixels span:nth-child(7) { animation-delay: .3s; }
+.mus-hours__pixels span:nth-child(6), .mus-hours__pixels span:nth-child(8) { animation-delay: .45s; }
+.mus-hours__pixels span:nth-child(9) { animation-delay: .6s; }
+@keyframes mus-hours-pixel {
+  0% { background-color: var(--surface-tint-strong); }
+  55% { background-color: var(--brand-secondary); }
+}
+
+.scm .mus-hours__text { margin: 0; font-family: var(--font-pixel); font-size: 32px; line-height: 36px; font-weight: 600; color: var(--brand-primary); }
+.mus-hours__line { display: block; animation: mus-hours-line .6s ease-out backwards; }
+.mus-hours__line:nth-child(1) { animation-delay: .3s; }
+.mus-hours__line:nth-child(2) { animation-delay: .8s; }
+.mus-hours__line:nth-child(3) { animation-delay: 1.3s; }
+@keyframes mus-hours-line {
+  from { opacity: 0; transform: translateY(var(--space-2)); }
+}
+
+@media (max-width: 767px) {
+  .mus-hours__inner { gap: var(--space-4); align-items: flex-start; }
+  .mus-hours__pixels { grid-template-columns: repeat(3, var(--space-3)); grid-auto-rows: var(--space-3); margin-top: var(--space-2); }
+  .scm .mus-hours__text { font-size: 24px; line-height: 28px; }
+}
+
+/* «Зменшити рух»: анімації немає зовсім — текст і квадрати одразу в кінцевому вигляді */
+@media (prefers-reduced-motion: reduce) {
+  .mus-hours__pixels span, .mus-hours__line { animation: none; }
+}
